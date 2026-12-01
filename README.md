@@ -1,4 +1,4 @@
-# sail-riscv in Lean
+# Sail's RISC-V Model in Lean
 
 [sail-riscv](https://github.com/riscv/sail-riscv), the official RISC-V model, generated to Lean 4
 by [Sail](https://github.com/rems-project/sail) and built on the Lean toolchain of
@@ -38,7 +38,16 @@ The package must be on the same Lean toolchain.
 
 ## Regenerating
 
-Install Sail at the pinned commit, with opam, `z3`, `gmp` and `pkgconf`:
+Install opam, OCaml's package manager, with the tools Sail and `generate.sh` need, and let opam set
+up OCaml itself:
+
+```sh
+brew install opam gmp z3 pkgconf cmake   # or your distribution's packages
+opam init --yes
+eval $(opam env)
+```
+
+Then install Sail at the pinned commit:
 
 ```sh
 git clone https://github.com/rems-project/sail.git build/sail
