@@ -1,0 +1,66 @@
+# sail-riscv in Lean
+
+[sail-riscv](https://github.com/riscv/sail-riscv), the official RISC-V model, generated to Lean 4
+by [Sail](https://github.com/rems-project/sail) and built on the Lean toolchain of
+[pil-lean](https://github.com/hecmas/pil-lean), the formal verification of ZisK, which states its
+RISC-V results against it.
+
+The model is generated: `LeanRV64D.lean` and `LeanRV64D/` are what `generate.sh`
+copies out of sail-riscv's own Lean target. What this repository
+adds is the pins, the toolchain, and the build.
+
+## Pins
+
+| What | Pin | Why |
+|---|---|---|
+| Lean | `v4.36.0` (`lean-toolchain`) | pil-lean's toolchain |
+| Sail | `98019c64` (2026-11-30, development) | its Lean backend splits large types, which Lean needs for sail-riscv's `instruction` (353 constructors) |
+| sail-riscv | `a912dcdc` (2026-11-18) | the commit before #2101; see Known issues |
+| lean-sail | `e4745c82` (tag `v10`) | the version of Sail's Lean library the pinned Sail emits for |
+| Configuration | `rv64d` | sail-riscv's default 64-bit configuration, with every extension it implements |
+
+## Building
+
+```sh
+lake build
+```
+
+To use the model from another Lake package:
+
+```toml
+[[require]]
+name = "sail-riscv-zisk-lean"
+git = "https://github.com/hecmas/sail-riscv-zisk-lean"
+rev = "<commit>"
+```
+
+The package must be on the same Lean toolchain.
+
+## Regenerating
+
+Install Sail at the pinned commit, with opam, `z3`, `gmp` and `pkgconf`:
+
+```sh
+git clone https://github.com/rems-project/sail.git build/sail
+git -C build/sail checkout 98019c64957d163355ee27ea542cb5c41e0c5274
+(cd build/sail && opam pin --yes --no-action add .)
+opam install --yes sail
+```
+
+opam builds Sail from that checkout and rebuilds it from there, so keep `build/sail`. A
+development build reports the version of the last release (`sail --version`); `opam pin list`
+shows the commit.
+
+Then:
+
+```sh
+./generate.sh
+git diff --stat
+```
+
+`generate.sh` checks that Sail is the pinned one, fetches sail-riscv at its pin into
+`build/sail-riscv`, runs its `generated_lean_rv64d` target, and copies the result here.
+
+## Licence
+
+The generated model is a translation of sail-riscv and is under its licence, `LICENCE-sail-riscv`.
