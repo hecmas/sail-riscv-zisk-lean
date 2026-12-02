@@ -20,8 +20,12 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 BUILD="$ROOT/build"
 RISCV="$BUILD/sail-riscv"
 
-# the Sail on the path must be the pinned one
-if ! opam pin list 2>/dev/null | grep -E '^sail\.' | grep -q "$SAIL_REV"; then
+# the Sail on the path must be the pinned one: either opam reports the commit (a recent opam, or a
+# pin made by commit), or the checkout opam is pinned to is at it (an older opam prints only #HEAD)
+SAIL_PIN="$(opam pin list 2>/dev/null | grep -E '^sail\.' || true)"
+SAIL_SRC="$(printf '%s\n' "$SAIL_PIN" | sed -n 's|.*git+file://\([^# ]*\).*|\1|p')"
+if ! printf '%s\n' "$SAIL_PIN" | grep -q "$SAIL_REV" &&
+   ! { [ -n "$SAIL_SRC" ] && [ "$(git -C "$SAIL_SRC" rev-parse HEAD 2>/dev/null)" = "$SAIL_REV" ]; }; then
   echo "Sail is not pinned at $SAIL_REV: see README.md, Regenerating." >&2
   exit 1
 fi
@@ -39,8 +43,23 @@ cd "$RISCV"
 cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -Wno-deprecated > /dev/null
 cmake --build "$RISCV/build" --target "$TARGET"
 
-# copy the generated sources, and sail-riscv's licence, which covers them
 OUT="$RISCV/build/model/$OUT_NAME"
+
+# the lean-sail the pinned Sail emits for (in the lakefile it generates) must be the one
+# lakefile.toml requires; Sail names a tag, lakefile.toml the commit
+toml_value() { sed -n "s/^$1 *= *\"\(.*\)\".*/\1/p" "$2"; }
+EMITTED_URL="$(toml_value git "$OUT/lakefile.toml")"
+EMITTED_REV="$(toml_value rev "$OUT/lakefile.toml")"
+REQUIRED_REV="$(toml_value rev "$ROOT/lakefile.toml")"
+EMITTED_COMMIT="$(git ls-remote "$EMITTED_URL" "$EMITTED_REV" "$EMITTED_REV^{}" | tail -n 1 | cut -f 1)"
+EMITTED_COMMIT="${EMITTED_COMMIT:-$EMITTED_REV}"
+if [ -z "$EMITTED_REV" ] || [ "$EMITTED_COMMIT" != "$REQUIRED_REV" ]; then
+  echo "Sail emits for lean-sail $EMITTED_REV ($EMITTED_COMMIT), but lakefile.toml requires" >&2
+  echo "$REQUIRED_REV: update lakefile.toml, lake-manifest.json and README.md. Nothing was copied." >&2
+  exit 1
+fi
+
+# copy the generated sources, and sail-riscv's licence, which covers them
 rm -rf "$ROOT/LeanRV64D" "$ROOT/LeanRV64D.lean"
 cp -R "$OUT/LeanRV64D" "$OUT/LeanRV64D.lean" "$ROOT/"
 cp "$RISCV/LICENCE" "$ROOT/LICENCE-sail-riscv"

@@ -58,7 +58,8 @@ opam install --yes sail
 
 opam builds Sail from that checkout and rebuilds it from there, so keep `build/sail`. A
 development build reports the version of the last release (`sail --version`); `opam pin list`
-shows the commit.
+shows the commit with a recent opam (2.5 does; 2.1 prints only `#HEAD`, and `generate.sh` then
+reads the commit from the checkout).
 
 Then:
 
@@ -68,7 +69,8 @@ git diff --stat
 ```
 
 `generate.sh` checks that Sail is the pinned one, fetches sail-riscv at its pin into
-`build/sail-riscv`, runs its `generated_lean_rv64d` target, and copies the result here.
+`build/sail-riscv`, runs its `generated_lean_rv64d` target, checks that the lean-sail Sail emits
+for is the one `lakefile.toml` requires, and copies the result here.
 
 ## Licence
 
