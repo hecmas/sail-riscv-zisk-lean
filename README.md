@@ -9,16 +9,6 @@ The model is generated: `LeanRV64D.lean` and `LeanRV64D/` are what `generate.sh`
 copies out of sail-riscv's own Lean target. What this repository
 adds is the pins, the toolchain, and the build.
 
-## Pins
-
-| What | Pin | Why |
-|---|---|---|
-| Lean | `v4.36.0` (`lean-toolchain`) | pil-lean's toolchain |
-| Sail | `98019c64` (2026-11-30, development) | its Lean backend splits large types, which Lean needs for sail-riscv's `instruction` (353 constructors) |
-| sail-riscv | `a912dcdc` (2026-11-18) | the commit before #2101; see Known issues |
-| lean-sail | `e4745c82` (tag `v10`) | the version of Sail's Lean library the pinned Sail emits for |
-| Configuration | `rv64d` | sail-riscv's default 64-bit configuration, with every extension it implements |
-
 ## Building
 
 ```sh
@@ -91,6 +81,25 @@ git diff --stat
 ```
 
 `lake build` runs the same way. Rebuild the image after changing either pin.
+
+## Toolchain and Dependencies
+
+| Dependency | Pin | What for |
+|---|---|---|
+| [Lean4](https://github.com/leanprover/lean4) | `leanprover/lean4:v4.36.0` (`lean-toolchain`) | The Lean 4 theorem prover itself, on [pil-lean](https://github.com/hecmas/pil-lean)'s toolchain |
+| [Sail compiler](https://github.com/rems-project/sail) | `rems-project/sail:98019c6` (`generate.sh`) | Generates the Lean model from sail-riscv |
+| [sail-riscv](https://github.com/riscv/sail-riscv) | `riscv/sail-riscv:a912dcd` (`generate.sh`) | The official RISC-V model, the source of the translation |
+| [lean-sail](https://github.com/rems-project/lean-sail) | `rems-project/lean-sail:v10` (`lakefile.toml`) | [Sail](https://github.com/rems-project/sail)'s Lean library, which the generated model imports |
+
+The model is sail-riscv's `generated_lean_rv64d` target: its default 64-bit configuration, with
+every extension it implements. Why each pin:
+
+- **Sail** is a development commit (2026-11-30): its Lean backend splits large
+  types, which Lean needs for sail-riscv's `instruction`.
+- **sail-riscv** is the commit before [#2101](https://github.com/riscv/sail-riscv/issues/2101)
+  (2026-11-18).
+- **lean-sail** is the version the pinned Sail emits for; `generate.sh` checks it against
+  `lakefile.toml`.
 
 ## Licence
 
