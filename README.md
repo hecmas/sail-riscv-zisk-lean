@@ -38,11 +38,17 @@ The package must be on the same Lean toolchain.
 
 ## Regenerating
 
-Install opam, OCaml's package manager, with the tools Sail and `generate.sh` need, and let opam set
-up OCaml itself:
+Install opam, OCaml's package manager, with the tools Sail and `generate.sh` need, from Homebrew,
+apt or your distribution's packages:
 
 ```sh
-brew install opam gmp z3 pkgconf cmake   # or your distribution's packages
+brew install opam gmp z3 pkgconf cmake                 # macOS
+sudo apt install opam libgmp-dev z3 pkg-config cmake   # Debian, Ubuntu
+```
+
+Then let opam set up OCaml itself:
+
+```sh
 opam init --yes
 eval $(opam env)
 ```
@@ -58,7 +64,8 @@ opam install --yes sail
 
 opam builds Sail from that checkout and rebuilds it from there, so keep `build/sail`. A
 development build reports the version of the last release (`sail --version`); `opam pin list`
-shows the commit.
+shows the commit with a recent opam (2.5 does; 2.1 and 2.3 print only `#HEAD`, and `generate.sh`
+then reads the commit from the checkout).
 
 Then:
 
@@ -68,7 +75,8 @@ git diff --stat
 ```
 
 `generate.sh` checks that Sail is the pinned one, fetches sail-riscv at its pin into
-`build/sail-riscv`, runs its `generated_lean_rv64d` target, and copies the result here.
+`build/sail-riscv`, runs its `generated_lean_rv64d` target, checks that the lean-sail Sail emits
+for is the one `lakefile.toml` requires, and copies the result here.
 
 ## Licence
 
