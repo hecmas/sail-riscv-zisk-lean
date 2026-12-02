@@ -1,4 +1,4 @@
-name = "sail-riscv-zisk-lean"
+name = "LeanRV64D"
 defaultTargets = ["LeanRV64D"]
 # as sail-riscv's generated lakefile: the model needs a deep stack to elaborate
 moreLeanArgs = ["--tstack=400000"]
