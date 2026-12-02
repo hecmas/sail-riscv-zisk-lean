@@ -78,6 +78,20 @@ git diff --stat
 `build/sail-riscv`, runs its `generated_lean_rv64d` target, checks that the lean-sail Sail emits
 for is the one `lakefile.toml` requires, and copies the result here.
 
+## Regenerating in Docker
+
+To regenerate without installing any of that, the `Dockerfile` is the same setup on Ubuntu 26.04:
+its packages, Lean at `lean-toolchain` and Sail at `generate.sh`'s pin. The repository is mounted,
+not copied, so the result lands in this checkout:
+
+```sh
+docker build -t sail-riscv-zisk-lean --build-arg UID=$(id -u) --build-arg GID=$(id -g) .
+docker run --rm -v "$PWD:/work" sail-riscv-zisk-lean ./generate.sh
+git diff --stat
+```
+
+`lake build` runs the same way. Rebuild the image after changing either pin.
+
 ## Licence
 
 The generated model is a translation of sail-riscv and is under its licence, `LICENCE-sail-riscv`.
