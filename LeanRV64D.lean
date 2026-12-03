@@ -657,7 +657,7 @@ def sail_model_init (x_0 : Unit) : SailM Unit := do
   writeReg htif_cmd_write (zeros (n := 1))
   writeReg htif_payload_writes (zeros (n := 4))
   writeReg pma_regions [{ base := 
-                            0b0000000000000000000000000000000000010000000000000000000000000000#64
+                            0b0000000000000000000000000000000000100000000000000000000000000000#64
                           size := 
                             0b0000000000000000000000000000000010000000000000000000000000000000#64
                           attributes := 
@@ -682,7 +682,7 @@ def sail_model_init (x_0 : Unit) : SailM Unit := do
                               misaligned_atomicity_granule_size_exp := 4
                               vector_misaligned_atomicity_granule_size_exp := 4 }
                           include_in_device_tree := true }, { base := 
-                                                                0b0000000000000000000000000000000010010000000000000000000000000000#64
+                                                                0b0000000000000000000000000000000010101000000000000000000000000000#64
                                                               size := 
                                                                 0b0000000000000000000000000000000000001000000000000000000000000000#64
                                                               attributes := 
@@ -709,9 +709,9 @@ def sail_model_init (x_0 : Unit) : SailM Unit := do
                                                                   vector_misaligned_atomicity_granule_size_exp := 
                                                                     4 }
                                                               include_in_device_tree := true }, { base := 
-                                                                                                    0b0000000000000000000000000000000010100000000000000000000000000000#64
+                                                                                                    0b0000000000000000000000000000000011000000000000000000000000000000#64
                                                                                                   size := 
-                                                                                                    0b0000000000000000000000000000000000100000000000000000000000000000#64
+                                                                                                    0b0000000000000000000000000000000010000000000000000000000000000000#64
                                                                                                   attributes := 
                                                                                                     { mem_type := 
                                                                                                         MainMemory

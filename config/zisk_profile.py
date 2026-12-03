@@ -80,9 +80,9 @@ def main():
                                mem_type='MainMemory' if writable else 'IOMemory')
         return r
     memory['regions'] = [
-        region(0x1000_0000, 0x8000_0000, True, False, False),  # input, INPUT_ADDR
-        region(0x9000_0000, 0x0800_0000, True, False, True),   # ROM, ROM_ADDR
-        region(0xA000_0000, 0x2000_0000, True, True, False),   # RAM, RAM_ADDR
+        region(0x2000_0000, 0x8000_0000, True, False, False),  # input, INPUT_ADDR
+        region(0xA800_0000, 0x0800_0000, True, False, True),   # ROM, ROM_ADDR
+        region(0xC000_0000, 0x8000_0000, True, True, False),   # RAM, RAM_ADDR
     ]
 
     # ZisK has no PMP.
