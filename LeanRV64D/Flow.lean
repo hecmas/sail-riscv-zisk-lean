@@ -266,7 +266,7 @@ open AtomicSupport
 open Architecture
 open AmocasOddRegisterReservedBehavior
 
-/-- Type quantifiers: k_ex1848175_ : Bool, k_ex1848174_ : Bool -/
+/-- Type quantifiers: k_ex1848020_ : Bool, k_ex1848019_ : Bool -/
 def neq_bool (x : Bool) (y : Bool) : Bool :=
   (! (x == y))
 

@@ -387,8 +387,7 @@ def get_scalar_fp (rs1 : fregidx) (SEW : Nat) : SailM (BitVec SEW) := do
   sail_assert (flen ≥b SEW) "invalid vector floating-point type width: FLEN < SEW"
   match SEW with
   | 16 => (rF_H rs1)
-  | 32 => (rF_S rs1)
-  | _ => (rF_D rs1)
+  | _ => (rF_S rs1)
 
 def get_fp_rounding_mode (_ : Unit) : SailM rounding_mode := do
   (encdec_rounding_mode_backwards (_get_Fcsr_FRM (← readReg fcsr)))
@@ -655,7 +654,7 @@ def riscv_f32ToUi16 (rm : (BitVec 3)) (v : (BitVec 32)) : ((BitVec 5) × (BitVec
   then ((nvFlag ()), (ones (n := 16)))
   else (flag, (Sail.BitVec.extractLsb sig32 15 0))
 
-/-- Type quantifiers: k_ex1852212_ : Bool, k_m : Nat, k_m ≥ 0, List.elem k_m [16, 32, 64] -/
+/-- Type quantifiers: k_ex1852056_ : Bool, k_m : Nat, k_m ≥ 0, List.elem k_m [16, 32, 64] -/
 def rsqrt7 (v : (BitVec k_m)) (sub : Bool) : SailM (BitVec 64) := do
   let (sig, exp, sign, e, s) : ((BitVec 64) × (BitVec 64) × (BitVec 1) × Int × Int) :=
     match (Sail.BitVec.length v) with
@@ -745,7 +744,7 @@ def riscv_f64Rsqrte7 (_rm : (BitVec 3)) (v : (BitVec 64)) : SailM ((BitVec 5) ×
   | .float_class_positive_normal =>
     (pure ((zeros (n := 5)), (Sail.BitVec.extractLsb (← (rsqrt7 v false)) 63 0)))
 
-/-- Type quantifiers: k_ex1852213_ : Bool, k_m : Nat, k_m ≥ 0, List.elem k_m [16, 32, 64] -/
+/-- Type quantifiers: k_ex1852057_ : Bool, k_m : Nat, k_m ≥ 0, List.elem k_m [16, 32, 64] -/
 def recip7 (v : (BitVec k_m)) (rm_3b : (BitVec 3)) (sub : Bool) : SailM (Bool × (BitVec 64)) := do
   let (sig, exp, sign, e, s) : ((BitVec 64) × (BitVec 64) × (BitVec 1) × Int × Int) :=
     match (Sail.BitVec.length v) with

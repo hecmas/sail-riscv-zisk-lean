@@ -374,7 +374,7 @@ def update_and_write_pte_mutrec_vvvv_zG_Stagev (pteAddr : physaddr) (pteWidth : 
           | .Err _ => (pure (Err (PTW_No_Access ()))))
       else (pure (Err (PTW_PTE_Needs_Update ()))))
 
-/-- Type quantifiers: k_ex835270_ : Bool, k_ex835271_ : Bool, tlb_index : Nat, sv_width : Nat, (is_sv_or_svx4_mode
+/-- Type quantifiers: k_ex835239_ : Bool, k_ex835240_ : Bool, tlb_index : Nat, sv_width : Nat, (is_sv_or_svx4_mode
   sv_width), 0 ≤ tlb_index ∧ tlb_index ≤ (2 ^ 6 - 1) -/
 def translate_TLB_hit_mutrec_vvvvv_zUservvvv_zG_Stagev (sv_width : Nat) (_asid : (BitVec (if ( 64 =
   32  : Bool) then 9 else 16))) (_vmid : (BitVec (if ( 64 = 32  : Bool) then 7 else 14))) (vpn : (BitVec (sv_width - 12))) (access : (MemoryAccessType mem_payload)) (mxr : Bool) (do_sum : Bool) (tlb_index : Nat) (ent : TLB_Entry) (ext_ptw : Unit) : SailM (Result ((BitVec (if ( sv_width
@@ -407,7 +407,7 @@ def translate_TLB_hit_mutrec_vvvvv_zUservvvv_zG_Stagev (sv_width : Nat) (_asid :
           | .Err (.PTW_PTE_Needs_Update ()) => (pure (Err ((PTW_PTE_Needs_Update ()), ext_ptw)))
           | .Err e => (pure (Err (e, ext_ptw)))))
 
-/-- Type quantifiers: k_ex835260_ : Bool, k_ex835261_ : Bool, level : Nat, k_ex835263_ : Bool, sv_width
+/-- Type quantifiers: k_ex835229_ : Bool, k_ex835230_ : Bool, level : Nat, k_ex835232_ : Bool, sv_width
   : Nat, (is_sv_or_svx4_mode sv_width), 0 ≤ level ∧
   level ≤
   (if ( sv_width = 32 ∨ sv_width = 34  : Bool) then 1 else (if ( sv_width = 39 ∨ sv_width = 41  : Bool) then 2 else (if ( sv_width
@@ -540,7 +540,7 @@ termination_by (let (_, _, _, _, _, _, level, _, _) :=
   (sv_width, vpn, access, mxr, do_sum, pt_base, level, global, ext_ptw)
 level).toNat
 
-/-- Type quantifiers: k_ex835260_ : Bool, k_ex835261_ : Bool, level : Nat, sv_width : Nat, (is_sv_or_svx4_mode
+/-- Type quantifiers: k_ex835229_ : Bool, k_ex835230_ : Bool, level : Nat, sv_width : Nat, (is_sv_or_svx4_mode
   sv_width), 0 ≤ level ∧
   level ≤
   (if ( sv_width = 32 ∨ sv_width = 34  : Bool) then 1 else (if ( sv_width = 39 ∨ sv_width = 41  : Bool) then 2 else (if ( sv_width
@@ -673,7 +673,7 @@ termination_by (let (_, _, _, _, _, _, level, _) :=
   (sv_width, vpn, access, mxr, do_sum, pt_base, level, ext_ptw)
 level).toNat
 
-/-- Type quantifiers: k_ex835278_ : Bool, k_ex835279_ : Bool, sv_width : Nat, (is_sv_or_svx4_mode
+/-- Type quantifiers: k_ex835247_ : Bool, k_ex835248_ : Bool, sv_width : Nat, (is_sv_or_svx4_mode
   sv_width) -/
 def translate_TLB_miss_mutrec_vvvvvv_zUservv_zG_Stagev (sv_width : Nat) (asid : (BitVec (if ( 64 =
   32  : Bool) then 9 else 16))) (vmid : (BitVec (if ( 64 = 32  : Bool) then 7 else 14))) (base_ppn : (BitVec (if ( sv_width
@@ -703,7 +703,7 @@ def translate_TLB_miss_mutrec_vvvvvv_zUservv_zG_Stagev (sv_width : Nat) (asid : 
           (pure (Ok (ppn, pbmt, ext_ptw))))
       | .Err e => (pure (Err (e, ext_ptw))))
 
-/-- Type quantifiers: k_ex835289_ : Bool, k_ex835290_ : Bool, sv_width : Nat, (is_sv_or_svx4_mode
+/-- Type quantifiers: k_ex835258_ : Bool, k_ex835259_ : Bool, sv_width : Nat, (is_sv_or_svx4_mode
   sv_width) -/
 def translate_mutrec_vvvvvv_zUservv_zG_Stagev (sv_width : Nat) (asid : (BitVec (if ( 64 = 32  : Bool) then 9 else 16))) (vmid : (BitVec (if ( 64
   = 32  : Bool) then 7 else 14))) (base_ppn : (BitVec (if ( sv_width = 32 ∨ sv_width = 34  : Bool) then 22 else 44))) (vpn : (BitVec (sv_width - 12))) (access : (MemoryAccessType mem_payload)) (mxr : Bool) (do_sum : Bool) (ext_ptw : Unit) : SailM (Result ((BitVec (if ( sv_width
@@ -761,7 +761,7 @@ def translate_PTE_addr (pte_addr : (BitVec (if ( 64 = 32  : Bool) then 34 else 6
       | .Err (f, ext_ptw) => (pure (Err (f, ext_ptw))))
   else (pure (Ok ((Physaddr pte_addr), PBMT_PMA, ext_ptw)))
 
-/-- Type quantifiers: k_ex1852027_ : Bool, level : Nat, k_ex1852025_ : Bool, k_ex1852024_ : Bool, sv_width
+/-- Type quantifiers: k_ex1851871_ : Bool, level : Nat, k_ex1851869_ : Bool, k_ex1851868_ : Bool, sv_width
   : Nat, (is_sv_or_svx4_mode sv_width), 0 ≤ level ∧
   level ≤
   (if ( sv_width = 32 ∨ sv_width = 34  : Bool) then 1 else (if ( sv_width = 39 ∨ sv_width = 41  : Bool) then 2 else (if ( sv_width
@@ -922,7 +922,7 @@ def update_and_write_pte (pteAddr : physaddr) (pteWidth : Nat) (pte : (BitVec (p
           | .Err _ => (pure (Err (PTW_No_Access ()))))
       else (pure (Err (PTW_PTE_Needs_Update ()))))
 
-/-- Type quantifiers: tlb_index : Nat, k_ex1852035_ : Bool, k_ex1852034_ : Bool, sv_width : Nat, (is_sv_or_svx4_mode
+/-- Type quantifiers: tlb_index : Nat, k_ex1851879_ : Bool, k_ex1851878_ : Bool, sv_width : Nat, (is_sv_or_svx4_mode
   sv_width), 0 ≤ tlb_index ∧ tlb_index ≤ (2 ^ 6 - 1) -/
 def translate_TLB_hit (sv_width : Nat) (_asid : (BitVec (if ( 64 = 32  : Bool) then 9 else 16))) (_vmid : (BitVec (if ( 64
   = 32  : Bool) then 7 else 14))) (vpn : (BitVec (sv_width - 12))) (access : (MemoryAccessType mem_payload)) (priv : Privilege) (mxr : Bool) (do_sum : Bool) (tlb_index : Nat) (ent : TLB_Entry) (stage : TranslationStage) (ext_ptw : Unit) : SailM (Result ((BitVec (if ( sv_width
@@ -954,7 +954,7 @@ def translate_TLB_hit (sv_width : Nat) (_asid : (BitVec (if ( 64 = 32  : Bool) t
           | .Err (.PTW_PTE_Needs_Update ()) => (pure (Err ((PTW_PTE_Needs_Update ()), ext_ptw)))
           | .Err e => (pure (Err (e, ext_ptw)))))
 
-/-- Type quantifiers: k_ex1852043_ : Bool, k_ex1852042_ : Bool, sv_width : Nat, (is_sv_or_svx4_mode
+/-- Type quantifiers: k_ex1851887_ : Bool, k_ex1851886_ : Bool, sv_width : Nat, (is_sv_or_svx4_mode
   sv_width) -/
 def translate_TLB_miss (sv_width : Nat) (asid : (BitVec (if ( 64 = 32  : Bool) then 9 else 16))) (vmid : (BitVec (if ( 64
   = 32  : Bool) then 7 else 14))) (base_ppn : (BitVec (if ( sv_width = 32 ∨ sv_width = 34  : Bool) then 22 else 44))) (vpn : (BitVec (sv_width - 12))) (access : (MemoryAccessType mem_payload)) (priv : Privilege) (mxr : Bool) (do_sum : Bool) (stage : TranslationStage) (ext_ptw : Unit) : SailM (Result ((BitVec (if ( sv_width
@@ -982,7 +982,7 @@ def translate_TLB_miss (sv_width : Nat) (asid : (BitVec (if ( 64 = 32  : Bool) t
           (pure (Ok (ppn, pbmt, ext_ptw))))
       | .Err e => (pure (Err (e, ext_ptw))))
 
-/-- Type quantifiers: k_ex1852050_ : Bool, k_ex1852049_ : Bool, sv_width : Nat, (is_sv_or_svx4_mode
+/-- Type quantifiers: k_ex1851894_ : Bool, k_ex1851893_ : Bool, sv_width : Nat, (is_sv_or_svx4_mode
   sv_width) -/
 def translate (sv_width : Nat) (asid : (BitVec (if ( 64 = 32  : Bool) then 9 else 16))) (vmid : (BitVec (if ( 64
   = 32  : Bool) then 7 else 14))) (base_ppn : (BitVec (if ( sv_width = 32 ∨ sv_width = 34  : Bool) then 22 else 44))) (vpn : (BitVec (sv_width - 12))) (access : (MemoryAccessType mem_payload)) (priv : Privilege) (mxr : Bool) (do_sum : Bool) (stage : TranslationStage) (ext_ptw : Unit) : SailM (Result ((BitVec (if ( sv_width

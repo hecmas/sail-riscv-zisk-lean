@@ -1311,7 +1311,7 @@ def tval (excinfo : (Option (BitVec 64))) : (BitVec 64) :=
   | .some e => e
   | none => (zeros (n := 64))
 
-/-- Type quantifiers: k_ex1851858_ : Bool -/
+/-- Type quantifiers: k_ex1851702_ : Bool -/
 def track_trap (p : Privilege) (is_interrupt : Bool) (cause : (BitVec 6)) : SailM Unit := do
   (long_csr_write_callback "mstatus" "mstatush" (← (read_mstatus ())))
   let _ ← (( do
@@ -1639,8 +1639,7 @@ def reset_misa (_ : Unit) : SailM Unit := do
     else (pure ()) ) : SailM Unit )
   writeReg misa (Sail.BitVec.updateSubrange (← readReg misa) 5 5
     (bool_to_bit (hartSupports Ext_F)))
-  writeReg misa (Sail.BitVec.updateSubrange (← readReg misa) 3 3
-    (bool_to_bit (hartSupports Ext_D)))
+  writeReg misa (Sail.BitVec.updateSubrange (← readReg misa) 3 3 0#1)
   writeReg misa (Sail.BitVec.updateSubrange (← readReg misa) 23 23
     (bool_to_bit plat_has_non_standard_extensions))
   (csr_name_write_callback "misa" (← readReg misa))

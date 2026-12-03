@@ -10,11 +10,12 @@ FROM ubuntu:26.04
 ARG UID=1000
 ARG GID=1000
 
-# README.md's `brew install opam gmp z3 pkgconf cmake`, and what opam and elan build with
+# README.md's `brew install opam gmp z3 pkgconf cmake`, python3 for the profile, and what opam and
+# elan build with
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl git build-essential m4 unzip rsync \
-      opam libgmp-dev zlib1g-dev z3 pkg-config cmake \
+      opam libgmp-dev zlib1g-dev z3 pkg-config cmake python3 \
     && rm -rf /var/lib/apt/lists/*
 
 RUN (userdel -r ubuntu 2>/dev/null || true) \

@@ -266,7 +266,7 @@ open AtomicSupport
 open Architecture
 open AmocasOddRegisterReservedBehavior
 
-def flen_bytes := 8
+def flen_bytes := 4
 
-def flen := (8 *i 8)
+def flen := (4 *i 8)
 

@@ -1314,79 +1314,79 @@ def hartSupports (merge_var : extension) : Bool :=
   match merge_var with
   | .Ext_M => true
   | .Ext_A => true
-  | .Ext_F => true
-  | .Ext_D => (true && (hartSupports Ext_F))
+  | .Ext_F => false
+  | .Ext_D => (false && (hartSupports Ext_F))
   | .Ext_B => true
   | .Ext_V => ((8 ≥b 7) && (vector_support_ge vector_support_level Full))
-  | .Ext_S => true
-  | .Ext_U => true
-  | .Ext_H => true
-  | .Ext_Sha => true
-  | .Ext_Shcounterenw => true
-  | .Ext_Shgatpa => true
-  | .Ext_Shlcofideleg => true
-  | .Ext_Shtvala => true
-  | .Ext_Shvsatpa => true
-  | .Ext_Shvstvala => true
-  | .Ext_Shvstvecd => true
-  | .Ext_Zibi => ((sys_enable_experimental_extensions ()) && (true : Bool))
-  | .Ext_Zic64b => true
-  | .Ext_Zicbom => true
-  | .Ext_Zicbop => true
-  | .Ext_Zicboz => true
-  | .Ext_Zicfilp => true
-  | .Ext_Zicfiss => true
-  | .Ext_Zicntr => true
-  | .Ext_Zicond => true
+  | .Ext_S => false
+  | .Ext_U => false
+  | .Ext_H => false
+  | .Ext_Sha => false
+  | .Ext_Shcounterenw => false
+  | .Ext_Shgatpa => false
+  | .Ext_Shlcofideleg => false
+  | .Ext_Shtvala => false
+  | .Ext_Shvsatpa => false
+  | .Ext_Shvstvala => false
+  | .Ext_Shvstvecd => false
+  | .Ext_Zibi => ((sys_enable_experimental_extensions ()) && (false : Bool))
+  | .Ext_Zic64b => false
+  | .Ext_Zicbom => false
+  | .Ext_Zicbop => false
+  | .Ext_Zicboz => false
+  | .Ext_Zicfilp => false
+  | .Ext_Zicfiss => false
+  | .Ext_Zicntr => false
+  | .Ext_Zicond => false
   | .Ext_Zicsr => true
   | .Ext_Zifencei => true
-  | .Ext_Zihintntl => true
-  | .Ext_Zihintpause => true
-  | .Ext_Zihpm => true
-  | .Ext_Zilx => ((sys_enable_experimental_extensions ()) && (true : Bool))
-  | .Ext_Zimop => true
+  | .Ext_Zihintntl => false
+  | .Ext_Zihintpause => false
+  | .Ext_Zihpm => false
+  | .Ext_Zilx => ((sys_enable_experimental_extensions ()) && (false : Bool))
+  | .Ext_Zimop => false
   | .Ext_Zmmul => false
   | .Ext_Zaamo => false
-  | .Ext_Zabha => true
-  | .Ext_Zacas => true
+  | .Ext_Zabha => false
+  | .Ext_Zacas => false
   | .Ext_Zalrsc => false
-  | .Ext_Zama16b => true
-  | .Ext_Zawrs => true
+  | .Ext_Zama16b => false
+  | .Ext_Zawrs => false
   | .Ext_Za64rs => ((plat_reservation_set_size_exp ≤b 6) && ((false : Bool) || (true : Bool)))
   | .Ext_Za128rs => ((plat_reservation_set_size_exp ≤b 7) && ((false : Bool) || (true : Bool)))
-  | .Ext_Zfa => true
-  | .Ext_Zfbfmin => true
-  | .Ext_Zfh => true
-  | .Ext_Zfhmin => true
+  | .Ext_Zfa => false
+  | .Ext_Zfbfmin => false
+  | .Ext_Zfh => false
+  | .Ext_Zfhmin => false
   | .Ext_Zfinx => false
   | .Ext_Zdinx => false
-  | .Ext_Zca => true
-  | .Ext_Zcb => true
-  | .Ext_Zcd => true
+  | .Ext_Zca => false
+  | .Ext_Zcb => false
+  | .Ext_Zcd => false
   | .Ext_Zcf => ((false : Bool) && (xlen == 32))
-  | .Ext_Zcmop => true
+  | .Ext_Zcmop => false
   | .Ext_C =>
     ((hartSupports Ext_Zca) && (((hartSupports Ext_Zcf) || ((not (hartSupports Ext_F)) || (xlen != 32))) && ((hartSupports
             Ext_Zcd) || (not (hartSupports Ext_D)))))
   | .Ext_Zba => false
   | .Ext_Zbb => false
-  | .Ext_Zbc => true
+  | .Ext_Zbc => false
   | .Ext_Zbkb => true
-  | .Ext_Zbkc => true
-  | .Ext_Zbkx => true
+  | .Ext_Zbkc => false
+  | .Ext_Zbkx => false
   | .Ext_Zbs => false
-  | .Ext_Ziccamoa => true
-  | .Ext_Ziccamoc => true
-  | .Ext_Ziccif => true
-  | .Ext_Zicclsm => true
-  | .Ext_Ziccrse => true
-  | .Ext_Zknd => true
-  | .Ext_Zkne => true
-  | .Ext_Zknh => true
-  | .Ext_Zkr => true
-  | .Ext_Zksed => true
-  | .Ext_Zksh => true
-  | .Ext_Zkt => true
+  | .Ext_Ziccamoa => false
+  | .Ext_Ziccamoc => false
+  | .Ext_Ziccif => false
+  | .Ext_Zicclsm => false
+  | .Ext_Ziccrse => false
+  | .Ext_Zknd => false
+  | .Ext_Zkne => false
+  | .Ext_Zknh => false
+  | .Ext_Zkr => false
+  | .Ext_Zksed => false
+  | .Ext_Zksh => false
+  | .Ext_Zkt => false
   | .Ext_Zhinx => false
   | .Ext_Zhinxmin => false
   | .Ext_Zvl32b => (8 ≥b 5)
@@ -1406,21 +1406,21 @@ def hartSupports (merge_var : extension) : Bool :=
   | .Ext_Zve64d => ((6 ≥b 6) && (vector_support_ge vector_support_level Float_double))
   | .Ext_Zve64f => ((6 ≥b 6) && (vector_support_ge vector_support_level Float_single))
   | .Ext_Zve64x => ((6 ≥b 6) && (vector_support_ge vector_support_level Integer))
-  | .Ext_Zvabd => ((sys_enable_experimental_extensions ()) && (true : Bool))
-  | .Ext_Zvfbfmin => true
-  | .Ext_Zvfbfwma => true
-  | .Ext_Zvfh => true
-  | .Ext_Zvfhmin => true
-  | .Ext_Zvbb => true
-  | .Ext_Zvbc => true
+  | .Ext_Zvabd => ((sys_enable_experimental_extensions ()) && (false : Bool))
+  | .Ext_Zvfbfmin => false
+  | .Ext_Zvfbfwma => false
+  | .Ext_Zvfh => false
+  | .Ext_Zvfhmin => false
+  | .Ext_Zvbb => false
+  | .Ext_Zvbc => false
   | .Ext_Zvkb => false
-  | .Ext_Zvkg => true
-  | .Ext_Zvkned => true
-  | .Ext_Zvknha => true
-  | .Ext_Zvknhb => true
-  | .Ext_Zvksed => true
-  | .Ext_Zvksh => true
-  | .Ext_Zvkt => true
+  | .Ext_Zvkg => false
+  | .Ext_Zvkned => false
+  | .Ext_Zvknha => false
+  | .Ext_Zvknhb => false
+  | .Ext_Zvksed => false
+  | .Ext_Zvksh => false
+  | .Ext_Zvkt => false
   | .Ext_Zvkn =>
     ((hartSupports Ext_Zvkned) && ((hartSupports Ext_Zvknhb) && ((hartSupports Ext_Zvkb) && (hartSupports
             Ext_Zvkt))))
@@ -1433,41 +1433,41 @@ def hartSupports (merge_var : extension) : Bool :=
   | .Ext_Zvksg => ((hartSupports Ext_Zvks) && (hartSupports Ext_Zvkg))
   | .Ext_Ss1p12 => ((hartSupports Ext_S) && (priv_isa_version == Privileged_ISA_1_12))
   | .Ext_Ss1p13 => ((hartSupports Ext_S) && (priv_isa_version == Privileged_ISA_1_13))
-  | .Ext_Ssccptr => true
-  | .Ext_Ssccfg => true
-  | .Ext_Sscofpmf => true
-  | .Ext_Sscounterenw => true
-  | .Ext_Sscsrind => true
+  | .Ext_Ssccptr => false
+  | .Ext_Ssccfg => false
+  | .Ext_Sscofpmf => false
+  | .Ext_Sscounterenw => false
+  | .Ext_Sscsrind => false
   | .Ext_Ssdbltrp => false
-  | .Ext_Ssnpm => ((true : Bool) && (xlen == 64))
-  | .Ext_Ssstateen => true
-  | .Ext_Ssstrict => true
-  | .Ext_Sdtrig => true
-  | .Ext_Sstc => true
-  | .Ext_Sstvala => true
-  | .Ext_Sstvecd => true
+  | .Ext_Ssnpm => ((false : Bool) && (xlen == 64))
+  | .Ext_Ssstateen => false
+  | .Ext_Ssstrict => false
+  | .Ext_Sdtrig => false
+  | .Ext_Sstc => false
+  | .Ext_Sstvala => false
+  | .Ext_Sstvecd => false
   | .Ext_Ssu64xl => ((hartSupports Ext_S) && (xlen == 64))
-  | .Ext_Svbare => true
+  | .Ext_Svbare => false
   | .Ext_Sv32 => ((false : Bool) && (xlen == 32))
-  | .Ext_Sv39 => ((true : Bool) && (xlen == 64))
-  | .Ext_Sv48 => ((true : Bool) && (xlen == 64))
-  | .Ext_Sv57 => ((true : Bool) && (xlen == 64))
-  | .Ext_Svade => true
-  | .Ext_Svadu => true
-  | .Ext_Svinval => true
-  | .Ext_Svnapot => ((true : Bool) && (xlen == 64))
-  | .Ext_Svpbmt => ((true : Bool) && (xlen == 64))
-  | .Ext_Svrsw60t59b => true
-  | .Ext_Svukte => ((sys_enable_experimental_extensions ()) && ((true : Bool) && (xlen == 64)))
-  | .Ext_Svvptc => true
-  | .Ext_Smcdeleg => true
-  | .Ext_Smcntrpmf => true
-  | .Ext_Smcsrind => true
+  | .Ext_Sv39 => ((false : Bool) && (xlen == 64))
+  | .Ext_Sv48 => ((false : Bool) && (xlen == 64))
+  | .Ext_Sv57 => ((false : Bool) && (xlen == 64))
+  | .Ext_Svade => false
+  | .Ext_Svadu => false
+  | .Ext_Svinval => false
+  | .Ext_Svnapot => ((false : Bool) && (xlen == 64))
+  | .Ext_Svpbmt => ((false : Bool) && (xlen == 64))
+  | .Ext_Svrsw60t59b => false
+  | .Ext_Svukte => ((sys_enable_experimental_extensions ()) && ((false : Bool) && (xlen == 64)))
+  | .Ext_Svvptc => false
+  | .Ext_Smcdeleg => false
+  | .Ext_Smcntrpmf => false
+  | .Ext_Smcsrind => false
   | .Ext_Smdbltrp => false
-  | .Ext_Smmpm => ((true : Bool) && (xlen == 64))
-  | .Ext_Smnpm => ((true : Bool) && (xlen == 64))
-  | .Ext_Smstateen => true
-  | .Ext_Ssqosid => true
+  | .Ext_Smmpm => ((false : Bool) && (xlen == 64))
+  | .Ext_Smnpm => ((false : Bool) && (xlen == 64))
+  | .Ext_Smstateen => false
+  | .Ext_Ssqosid => false
   | .Ext_Sspm => ((hartSupports Ext_Smnpm) && (hartSupports Ext_S))
   | .Ext_Supm =>
     ((hartSupports Ext_U) && (if ((hartSupports Ext_S) : Bool)
@@ -1612,7 +1612,7 @@ def maybe_hlvx_forwards (arg_ : hlvop) : String :=
   | .HLV => ""
   | .HLVX => "x"
 
-/-- Type quantifiers: k_ex1848439_ : Bool -/
+/-- Type quantifiers: k_ex1848284_ : Bool -/
 def maybe_u_forwards (arg_ : Bool) : String :=
   match arg_ with
   | true => "u"
@@ -2315,11 +2315,11 @@ def zicond_mnemonic_forwards (arg_ : zicondop) : String :=
   | .CZERO_EQZ => "czero.eqz"
   | .CZERO_NEZ => "czero.nez"
 
-/-- Type quantifiers: k_ex1848446_ : Bool, width : Nat, List.elem width [1, 2, 4, 8] -/
+/-- Type quantifiers: k_ex1848291_ : Bool, width : Nat, List.elem width [1, 2, 4, 8] -/
 def valid_load_encdec (width : Nat) (is_unsigned : Bool) : Bool :=
   ((width <b xlen_bytes) || ((not is_unsigned) && (width ≤b xlen_bytes)))
 
-/-- Type quantifiers: k_ex1848448_ : Bool, width : Nat, List.elem width [1, 2, 4, 8] -/
+/-- Type quantifiers: k_ex1848293_ : Bool, width : Nat, List.elem width [1, 2, 4, 8] -/
 def zilx_encoding_valid (mode : zilx_mode) (width : Nat) (is_unsigned : Bool) : Bool :=
   ((valid_load_encdec width is_unsigned) && (((bne mode ZILX_UNSCALED) || (width != 1)) && ((bne
           mode ZILX_SCALED_UW) || (xlen == 64))))
@@ -5975,7 +5975,7 @@ def _update_Mstateen0_SE0 (v : (BitVec 64)) (x : (BitVec 1)) : (BitVec 64) :=
 def _update_Mstateen0_SRMCFG (v : (BitVec 64)) (x : (BitVec 1)) : (BitVec 64) :=
   (Sail.BitVec.updateSubrange v 55 55 x)
 
-/-- Type quantifiers: k_ex1848831_ : Bool -/
+/-- Type quantifiers: k_ex1848676_ : Bool -/
 def legalize_csr_bit (c : CSRBitConfig) (feature_enabled : Bool) (v : (BitVec 1)) : (BitVec 1) :=
   if ((not feature_enabled) : Bool)
   then 0#1
@@ -6001,9 +6001,9 @@ def mstateen0_se0 : CSRBitConfig := CSRBit_Writable
 
 def mstateen0_srmcfg : CSRBitConfig := CSRBit_Writable
 
-def sdtrig_has_hcontext : Bool := true
+def sdtrig_has_hcontext : Bool := false
 
-def sdtrig_has_scontext : Bool := true
+def sdtrig_has_scontext : Bool := false
 
 def Mk_Sstateen0 (v : (BitVec 32)) : (BitVec 32) :=
   v
@@ -12078,9 +12078,9 @@ def num_of_ExtContextPolicy (arg_ : ExtContextPolicy) : Int :=
   | .ExtContext_TwoState => 1
   | .ExtContext_FourState => 2
 
-def plat_mstatus_legal_fs : ExtContextPolicy := ExtContext_FourState
+def plat_mstatus_legal_fs : ExtContextPolicy := ExtContext_Off
 
-def plat_mstatus_legal_vs : ExtContextPolicy := ExtContext_FourState
+def plat_mstatus_legal_vs : ExtContextPolicy := ExtContext_Off
 
 def plat_hpmcounter_width_bits := 64
 
@@ -12088,13 +12088,13 @@ def plat_hpmevent_width_bits := 56
 
 def plat_hpmcounter_increments_in_self_hpmevent_write : Bool := false
 
-def plat_have_clint : Bool := true
+def plat_have_clint : Bool := false
 
 def plat_clint_base : physaddrbits := unwrapValue (do (to_bits_checked (l := 64) (33554432 : Int)))
 
 def plat_clint_size : physaddrbits := unwrapValue (do (to_bits_checked (l := 64) (49152 : Int)))
 
-def plat_have_sig : Bool := true
+def plat_have_sig : Bool := false
 
 def plat_sig_base : physaddrbits := unwrapValue (do (to_bits_checked (l := 64) (201326592 : Int)))
 
@@ -12108,17 +12108,17 @@ def plat_wfi_available_to_usermode : Bool := false
 
 def max_wait_time : Nat := 10
 
-def plat_has_msi : Bool := true
+def plat_has_msi : Bool := false
 
-def plat_has_mti : Bool := true
+def plat_has_mti : Bool := false
 
-def plat_has_mei : Bool := true
+def plat_has_mei : Bool := false
 
-def plat_has_ssi : Bool := true
+def plat_has_ssi : Bool := false
 
-def plat_has_sti : Bool := true
+def plat_has_sti : Bool := false
 
-def plat_has_sei : Bool := true
+def plat_has_sei : Bool := false
 
 def illegal_instruction_writes_xtval : Bool := true
 
@@ -12162,19 +12162,19 @@ def mtval_is_readonly_zero (_ : Unit) : Bool :=
   (not
     (illegal_instruction_writes_xtval || (virtual_instruction_writes_xtval || (software_breakpoint_writes_xtval || (hardware_breakpoint_writes_xtval || (misaligned_load_writes_xtval || (load_access_fault_writes_xtval || (load_page_fault_writes_xtval || (load_guest_page_fault_writes_xtval || (misaligned_samo_writes_xtval || (samo_access_fault_writes_xtval || (samo_page_fault_writes_xtval || (samo_guest_page_fault_writes_xtval || (misaligned_fetch_writes_xtval || (fetch_access_fault_writes_xtval || (fetch_page_fault_writes_xtval || (fetch_guest_page_fault_writes_xtval || (software_check_exception_writes_xtval || (hardware_error_exception_writes_xtval || reserved_exceptions_write_xtval)))))))))))))))))))
 
-def sdtrig_has_icount : Bool := true
+def sdtrig_has_icount : Bool := false
 
-def sdtrig_has_etrigger : Bool := true
+def sdtrig_has_etrigger : Bool := false
 
-def sdtrig_has_itrigger : Bool := true
+def sdtrig_has_itrigger : Bool := false
 
-def sdtrig_has_mcontrol6 : Bool := true
+def sdtrig_has_mcontrol6 : Bool := false
 
 def sdtrig_mcontrol6_maskmax := 63
 
 def sdtrig_max_chain_limit : Nat := 4
 
-def sdtrig_has_mcontext : Bool := true
+def sdtrig_has_mcontext : Bool := false
 
 def num_triggers := 16
 

@@ -294,11 +294,11 @@ def csr_full_read_callback (x_0 : String) (x_1 : (BitVec 12)) (x_2 : (BitVec 64)
 def redirect_callback (x_0 : (BitVec 64)) : Unit :=
   ()
 
-/-- Type quantifiers: k_ex1851490_ : Bool -/
+/-- Type quantifiers: k_ex1851334_ : Bool -/
 def trap_callback (x_0 : Bool) (x_1 : (BitVec 6)) : Unit :=
   ()
 
-/-- Type quantifiers: k_ex1851491_ : Bool -/
+/-- Type quantifiers: k_ex1851335_ : Bool -/
 def xret_callback (x_0 : Bool) : Unit :=
   ()
 

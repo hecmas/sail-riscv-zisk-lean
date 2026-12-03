@@ -333,7 +333,7 @@ def textra_match (t : TExtra) (priv : Privilege) : SailM Bool := do
   (mhselect_match t) <&&> (do
     (sselect_match t priv))
 
-/-- Type quantifiers: k_ex1851835_ : Bool -/
+/-- Type quantifiers: k_ex1851679_ : Bool -/
 def icount_match (t : ICount) (priv : Privilege) (reentrance : Bool) : SailM Bool := do
   (pure (not ((t.action == TA_Breakpoint) && reentrance))) <&&> (do
     (pure ((← (textra_match t.textra priv)) && (match priv with
@@ -343,7 +343,7 @@ def icount_match (t : ICount) (priv : Privilege) (reentrance : Bool) : SailM Boo
         | .VirtualSupervisor => t.vs
         | .VirtualUser => t.vu : Bool))))
 
-/-- Type quantifiers: k_ex1851836_ : Bool -/
+/-- Type quantifiers: k_ex1851680_ : Bool -/
 def match_icount_triggers (priv : Privilege) (reentrance : Bool) : SailM Unit := do
   if ((not (← (currentlyEnabled Ext_Sdtrig))) : Bool)
   then (pure ())
@@ -827,7 +827,7 @@ def loop_chain_state_name_backwards_matches (arg_ : String) : Bool :=
   | "in-chain-without-match" => true
   | _ => false
 
-/-- Type quantifiers: k_ex1851847_ : Bool -/
+/-- Type quantifiers: k_ex1851691_ : Bool -/
 def match_memory_triggers (priv : Privilege) (payload : MemoryTriggerPayload) (hit : Hit) (is_gva : Bool) : SailM (Option (Trig_Action × Nat × (BitVec 64) × Bool)) := do
   sail_assert (num_triggers >b 0) "extensions/Sdtrig/sdtrig_control.sail:422.25-422.26"
   let chain_state ← (( do
@@ -910,13 +910,13 @@ def match_memory_triggers (priv : Privilege) (payload : MemoryTriggerPayload) (h
     (loop_chain_state × (Option (Trig_Action × Nat × (BitVec 64) × Bool))) )
   (pure matched_info)
 
-/-- Type quantifiers: k_ex1851848_ : Bool -/
+/-- Type quantifiers: k_ex1851692_ : Bool -/
 def match_memory_trigger_before (priv : Privilege) (payload : MemoryTriggerPayload) (is_gva : Bool) : SailM (Option (Trig_Action × Nat × (BitVec 64) × Bool)) := do
   if ((not (← (currentlyEnabled Ext_Sdtrig))) : Bool)
   then (pure none)
   else (match_memory_triggers priv payload Hit_before is_gva)
 
-/-- Type quantifiers: k_ex1851849_ : Bool -/
+/-- Type quantifiers: k_ex1851693_ : Bool -/
 def match_memory_trigger_after (priv : Privilege) (payload : MemoryTriggerPayload) (is_gva : Bool) : SailM Unit := do
   if ((not (← (currentlyEnabled Ext_Sdtrig))) : Bool)
   then (pure ())

@@ -66975,8 +66975,7 @@ def execute_Make_instruction_V (merge_var : (instruction_V )) : SailM ExecutionR
           let _ ← (( do
             match m with
             | 16 => (wF_H rd (GetElem?.getElem! vs2_val 0))
-            | 32 => (wF_S rd (GetElem?.getElem! vs2_val 0))
-            | _ => (wF_D rd (GetElem?.getElem! vs2_val 0)) ) : SailME ExecutionResult Unit )
+            | _ => (wF_S rd (GetElem?.getElem! vs2_val 0)) ) : SailME ExecutionResult Unit )
           (set_vstart (zeros (n := 16)))
           (pure RETIRE_SUCCESS)))
   | .VFMERGE (vs2, rs1, vd) =>
@@ -72509,7 +72508,7 @@ def execute_Make_instruction_L (merge_var : (instruction_L )) : SailM ExecutionR
       match (← (vmem_read rs1 offset width (Load Data) false false false)) with
       | .Ok result =>
         (do
-          (wF_bits rd (nan_box (n := (8 *i 8)) result))
+          (wF_bits rd (nan_box (n := (4 *i 8)) result))
           (pure RETIRE_SUCCESS))
       | .Err e => (pure e))
 
@@ -72968,7 +72967,7 @@ def execute_Make_instruction_F (merge_var : (instruction_F )) : SailM ExecutionR
       (pure RETIRE_SUCCESS))
   | .F_UN_TYPE_F_S (rs1, rd, .FMV_W_X) =>
     (do
-      (wF_bits rd (nan_box (n := (8 *i 8)) (Sail.BitVec.extractLsb (← (rX_bits rs1)) 31 0)))
+      (wF_bits rd (nan_box (n := (4 *i 8)) (Sail.BitVec.extractLsb (← (rX_bits rs1)) 31 0)))
       (pure RETIRE_SUCCESS))
   | .F_MADD_TYPE_D (rs3, rs2, rs1, rm, rd, op) =>
     (do
@@ -73260,13 +73259,11 @@ def execute_Make_instruction_F (merge_var : (instruction_F )) : SailM ExecutionR
   | .F_UN_X_TYPE_D (rs1, rd, .FMV_X_D) =>
     (do
       sail_assert ((xlen ≥b 64) && (flen ≥b 64)) "extensions/FD/dext_insts.sail:853.32-853.33"
-      (wX_bits rd (sign_extend (m := 64) (Sail.BitVec.extractLsb (← (rF_bits rs1)) 63 0)))
-      (pure RETIRE_SUCCESS))
+      throw Error.Exit)
   | .F_UN_F_TYPE_D (rs1, rd, .FMV_D_X) =>
     (do
       sail_assert ((xlen ≥b 64) && (flen ≥b 64)) "extensions/FD/dext_insts.sail:859.32-859.33"
-      (wF_bits rd (nan_box (n := (8 *i 8)) (Sail.BitVec.extractLsb (← (rX_bits rs1)) 63 0)))
-      (pure RETIRE_SUCCESS))
+      throw Error.Exit)
   | .F_BIN_RM_TYPE_H (rs2, rs1, rm, rd, op) =>
     (do
       let rs1_val_16b ← do (rF_or_X_H rs1)
@@ -73588,7 +73585,7 @@ def execute_Make_instruction_F (merge_var : (instruction_F )) : SailM ExecutionR
     (do
       let rs1_val_X ← do (rX_bits rs1)
       let rd_val_H := (Sail.BitVec.extractLsb rs1_val_X 15 0)
-      (wF_bits rd (nan_box (n := (8 *i 8)) rd_val_H))
+      (wF_bits rd (nan_box (n := (4 *i 8)) rd_val_H))
       (pure RETIRE_SUCCESS))
   | .FLI_H (constantidx, rd) =>
     (do

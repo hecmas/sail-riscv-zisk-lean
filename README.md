@@ -32,8 +32,8 @@ Install opam, OCaml's package manager, with the tools Sail and `generate.sh` nee
 apt or your distribution's packages:
 
 ```sh
-brew install opam gmp z3 pkgconf cmake                 # macOS
-sudo apt install opam libgmp-dev z3 pkg-config cmake   # Debian, Ubuntu
+brew install opam gmp z3 pkgconf cmake                         # macOS
+sudo apt install opam libgmp-dev z3 pkg-config cmake python3   # Debian, Ubuntu
 ```
 
 Then let opam set up OCaml itself:
@@ -65,7 +65,8 @@ git diff --stat
 ```
 
 `generate.sh` checks that Sail is the pinned one, fetches sail-riscv at its pin into
-`build/sail-riscv`, runs its `generated_lean_rv64d` target, checks that the lean-sail Sail emits
+`build/sail-riscv`, writes ZisK's profile in place of its default configuration, runs its
+`generated_lean_rv64d` target, checks that the lean-sail Sail emits
 for is the one `lakefile.toml` requires, and copies the result here.
 
 ## Regenerating in Docker
@@ -91,8 +92,9 @@ git diff --stat
 | [sail-riscv](https://github.com/riscv/sail-riscv) | `riscv/sail-riscv:a912dcd` (`generate.sh`) | The official RISC-V model, the source of the translation |
 | [lean-sail](https://github.com/rems-project/lean-sail) | `rems-project/lean-sail:v10` (`lakefile.toml`) | [Sail](https://github.com/rems-project/sail)'s Lean library, which the generated model imports |
 
-The model is sail-riscv's `generated_lean_rv64d` target: its default 64-bit configuration, with
-every extension it implements. Why each pin:
+The model is sail-riscv's `generated_lean_rv64d` target, on ZisK's profile
+(`config/zisk_riscv_config.json`) in place of its default configuration. `config/zisk_profile.py` writes the profile from the pinned sail-riscv's
+default, and `generate.sh` runs it. Why each pin:
 
 - **Sail** is a development commit (2026-11-30): its Lean backend splits large
   types, which Lean needs for sail-riscv's `instruction`.

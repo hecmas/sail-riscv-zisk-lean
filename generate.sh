@@ -12,7 +12,7 @@ SAIL_REV=98019c64957d163355ee27ea542cb5c41e0c5274
 SAIL_RISCV_URL=https://github.com/riscv/sail-riscv.git
 SAIL_RISCV_REV=a912dcdcc10599481edfbb9849b0f5a9e69dd0b5
 
-# sail-riscv's default 64-bit configuration, with every extension it implements.
+# sail-riscv's 64-bit Lean target, on ZisK's profile (config/zisk_profile.py).
 TARGET=generated_lean_rv64d
 OUT_NAME=Lean_RV64D
 
@@ -41,12 +41,16 @@ git -C "$RISCV" checkout -q "$SAIL_RISCV_REV"
 # generate, with sail-riscv's own Lean target and flags
 cd "$RISCV"
 cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -Wno-deprecated > /dev/null
+
+# ZisK's profile, made from the pinned sail-riscv's default configuration.
+python3 "$ROOT/config/zisk_profile.py" build/config/rv64d_v256_e64.json "$ROOT/config/zisk_riscv_config.json"
+cp "$ROOT/config/zisk_riscv_config.json" build/config/rv64d_v256_e64.json
+
 cmake --build "$RISCV/build" --target "$TARGET"
 
 OUT="$RISCV/build/model/$OUT_NAME"
 
-# the lean-sail the pinned Sail emits for (in the lakefile it generates) must be the one
-# lakefile.toml requires; Sail names a tag, lakefile.toml the commit
+# the lean-sail the pinned Sail emits for must be the one lakefile.toml requires
 toml_value() { sed -n "s/^$1 *= *\"\(.*\)\".*/\1/p" "$2"; }
 EMITTED_URL="$(toml_value git "$OUT/lakefile.toml")"
 EMITTED_REV="$(toml_value rev "$OUT/lakefile.toml")"

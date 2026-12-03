@@ -279,7 +279,7 @@ open Architecture
 open AmocasOddRegisterReservedBehavior
 
 def check_privs (_ : Unit) : Bool :=
-  if (((true : Bool) && (not (true : Bool))) : Bool)
+  if (((false : Bool) && (not (false : Bool))) : Bool)
   then
     (let _ : Unit :=
       (print_endline "User mode (U) should be enabled if supervisor mode (S) is enabled.")
@@ -298,7 +298,7 @@ def check_tvecs (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && ((not (true : Bool)) && (not (true : Bool)))) : Bool)
+    if (((false : Bool) && ((not (true : Bool)) && (not (true : Bool)))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -306,7 +306,7 @@ def check_tvecs (_ : Unit) : Bool :=
           "`stvec` specifies neither `direct` or `vectored` is supported; one of the modes must be supported.")
       valid)
     else valid
-  if (((true : Bool) && ((not (true : Bool)) && (not (true : Bool)))) : Bool)
+  if (((false : Bool) && ((not (true : Bool)) && (not (true : Bool)))) : Bool)
   then
     (let valid : Bool := false
     let _ : Unit :=
@@ -327,7 +327,7 @@ def require_Sv32 (ext_name : String) : Bool :=
     false)
   else true
 
-/-- Type quantifiers: k_ex1852243_ : Bool -/
+/-- Type quantifiers: k_ex1852087_ : Bool -/
 def check_mutable_misa_for_extension (ext : String) (mutable_ext_misa : Bool) : Bool :=
   if (mutable_ext_misa : Bool)
   then
@@ -374,7 +374,7 @@ def check_mutable_misa (_ : Unit) : Bool :=
         valid)
       else valid
     let valid : Bool :=
-      if (((true : Bool) && (((true : Bool) && (not (true : Bool))) || ((true : Bool) && (not
+      if (((true : Bool) && (((false : Bool) && (not (true : Bool))) || ((false : Bool) && (not
                  (true : Bool))))) : Bool)
       then
         (let valid : Bool := false
@@ -383,7 +383,7 @@ def check_mutable_misa (_ : Unit) : Bool :=
             "`extensions.U.mutable_misa` is true but `extensions.S.mutable_misa` and/or `extensions.H.mutable_misa` is false: mutable U requires mutable S and H when they are supported.")
         valid)
       else valid
-    if (((true : Bool) && ((true : Bool) && (not (true : Bool)))) : Bool)
+    if (((true : Bool) && ((false : Bool) && (not (true : Bool)))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -393,7 +393,7 @@ def check_mutable_misa (_ : Unit) : Bool :=
     else valid)
 
 def require_Sv39 (ext_name : String) : Bool :=
-  if ((not (true : Bool)) : Bool)
+  if ((not (false : Bool)) : Bool)
   then
     (let _ : Unit :=
       (print_endline
@@ -404,7 +404,7 @@ def require_Sv39 (ext_name : String) : Bool :=
     false)
   else true
 
-/-- Type quantifiers: k_ex1852244_ : Bool -/
+/-- Type quantifiers: k_ex1852088_ : Bool -/
 def check_sha_dependency (name : String) (supported : Bool) : Bool :=
   if ((not supported) : Bool)
   then
@@ -416,7 +416,7 @@ def check_sha_dependency (name : String) (supported : Bool) : Bool :=
     false)
   else true
 
-/-- Type quantifiers: k_ex1852246_ : Bool, k_ex1852245_ : Bool -/
+/-- Type quantifiers: k_ex1852090_ : Bool, k_ex1852089_ : Bool -/
 def check_shgatpa_mode (sv_name : String) (satp_supported : Bool) (hgatp_supported : Bool) : Bool :=
   if ((satp_supported && (not hgatp_supported)) : Bool)
   then
@@ -429,7 +429,7 @@ def check_shgatpa_mode (sv_name : String) (satp_supported : Bool) (hgatp_support
     false)
   else true
 
-/-- Type quantifiers: k_ex1852248_ : Bool, k_ex1852247_ : Bool -/
+/-- Type quantifiers: k_ex1852092_ : Bool, k_ex1852091_ : Bool -/
 def check_shvsatpa_mode (sv_name : String) (satp_supported : Bool) (vsatp_supported : Bool) : Bool :=
   if ((satp_supported && (not vsatp_supported)) : Bool)
   then
@@ -450,7 +450,7 @@ def check_mmu_config (_ : Unit) : SailM Bool := do
   let valid : Bool := true
   let valid : Bool :=
     let valid : Bool :=
-      if (((not (true : Bool)) && ((true : Bool) || ((true : Bool) || (true : Bool)))) : Bool)
+      if (((not (false : Bool)) && ((false : Bool) || ((false : Bool) || (false : Bool)))) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -459,8 +459,8 @@ def check_mmu_config (_ : Unit) : SailM Bool := do
         valid)
       else valid
     let valid : Bool :=
-      if (((true : Bool) && (not
-             ((true : Bool) || ((true : Bool) || ((true : Bool) || (true : Bool)))))) : Bool)
+      if (((false : Bool) && (not
+             ((false : Bool) || ((false : Bool) || ((false : Bool) || (false : Bool)))))) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -469,7 +469,7 @@ def check_mmu_config (_ : Unit) : SailM Bool := do
         valid)
       else valid
     let valid : Bool :=
-      if (((true : Bool) && (not (true : Bool))) : Bool)
+      if (((false : Bool) && (not (false : Bool))) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -478,7 +478,7 @@ def check_mmu_config (_ : Unit) : SailM Bool := do
         valid)
       else valid
     let valid : Bool :=
-      if (((true : Bool) && (not (true : Bool))) : Bool)
+      if (((false : Bool) && (not (false : Bool))) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -493,7 +493,7 @@ def check_mmu_config (_ : Unit) : SailM Bool := do
         let _ : Unit := (print_endline "Sv32 is enabled: Sv32 is not supported on RV64.")
         valid)
       else valid
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
         if ((sys_vsatp_sv57_supported && (not sys_vsatp_sv48_supported)) : Bool)
@@ -522,40 +522,40 @@ def check_mmu_config (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then (valid && (require_Sv39 "Svrsw60t59b"))
     else valid
   let valid ← (( do
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then (do (pure valid) <&&> (do (require_virtual_memory "Ssccptr")))
     else (pure valid) ) : SailM Bool )
   let valid ← (( do
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then (do (pure valid) <&&> (do (require_virtual_memory "Svade")))
     else (pure valid) ) : SailM Bool )
   let valid ← (( do
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then (do (pure valid) <&&> (do (require_virtual_memory "Svadu")))
     else (pure valid) ) : SailM Bool )
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then (valid && (require_Sv39 "Svpbmt"))
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then (valid && (require_Sv39 "Svnapot"))
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then (valid && (require_Sv39 "Svukte"))
     else valid
   let valid ← (( do
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then (do (pure valid) <&&> (do (require_virtual_memory "Svvptc")))
     else (pure valid) ) : SailM Bool )
   let asidlen_nat : Nat := asidlen
   let valid : Bool :=
-    if (((true : Bool) && (asidlen_nat >b asidmax)) : Bool)
+    if (((false : Bool) && (asidlen_nat >b asidmax)) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -567,7 +567,7 @@ def check_mmu_config (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let vmidlen_nat : Nat := vmidlen
-  if (((true : Bool) && (vmidlen_nat >b vmidmax)) : Bool)
+  if (((false : Bool) && (vmidlen_nat >b vmidmax)) : Bool)
   then
     (let valid : Bool := false
     let _ : Unit :=
@@ -642,7 +642,7 @@ def check_vext_config (_ : Unit) : Bool :=
       valid)
     else valid)
   let valid : Bool :=
-    if (((vector_support_ge vector_support_level Float_single) && (not (true : Bool))) : Bool)
+    if (((vector_support_ge vector_support_level Float_single) && (not (false : Bool))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -712,7 +712,7 @@ def check_vext_config (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (hartSupports Ext_Zve32f))) : Bool)
+    if (((false : Bool) && (not (hartSupports Ext_Zve32f))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -720,7 +720,7 @@ def check_vext_config (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && ((not (hartSupports Ext_Zve32f)) || (not (true : Bool)))) : Bool)
+    if (((false : Bool) && ((not (hartSupports Ext_Zve32f)) || (not (false : Bool)))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -729,7 +729,7 @@ def check_vext_config (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
+    if (((false : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -737,7 +737,7 @@ def check_vext_config (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not ((hartSupports Ext_Zve64x) || (hartSupports Ext_V)))) : Bool)
+    if (((false : Bool) && (not ((hartSupports Ext_Zve64x) || (hartSupports Ext_V)))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -753,7 +753,7 @@ def check_vext_config (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
+    if (((false : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -761,7 +761,7 @@ def check_vext_config (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
+    if (((false : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -769,7 +769,7 @@ def check_vext_config (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
+    if (((false : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -777,7 +777,7 @@ def check_vext_config (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not ((hartSupports Ext_Zve64x) || (hartSupports Ext_V)))) : Bool)
+    if (((false : Bool) && (not ((hartSupports Ext_Zve64x) || (hartSupports Ext_V)))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -786,7 +786,7 @@ def check_vext_config (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
+    if (((false : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -794,7 +794,7 @@ def check_vext_config (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
+    if (((false : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -802,14 +802,14 @@ def check_vext_config (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
+    if (((false : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
         (print_endline "Zvkt is enabled but Zve32x is disabled: Zvkt requires Zve32x.")
       valid)
     else valid
-  if (((true : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
+  if (((false : Bool) && (not (hartSupports Ext_Zve32x))) : Bool)
   then
     (let valid : Bool := false
     let _ : Unit :=
@@ -872,7 +872,7 @@ def undefined_pma_check_opts (_ : Unit) : SailM pma_check_opts := do
           ssccptr := ← (do (undefined_bool ()))
           svadu := ← (do (undefined_bool ())) })
 
-/-- Type quantifiers: k_ex1852249_ : Bool -/
+/-- Type quantifiers: k_ex1852093_ : Bool -/
 def check_pma_regions (regions : (List PMA_Region)) (prev_base : (BitVec 64)) (prev_size : (BitVec 64)) (check_opts : pma_check_opts) (found_valid_svadu_pma : Bool) : Bool := ExceptM.run do
   match regions with
   | [] =>
@@ -1066,24 +1066,24 @@ def check_mem_layout (_ : Unit) : SailM Bool := do
   else
     (do
       let check_opts : pma_check_opts :=
-        { zama16b := true
-          ziccamoa := true
-          ziccamoc := true
-          ziccif := true
-          zicclsm := true
-          ziccrse := true
-          ssccptr := true
-          svadu := true }
+        { zama16b := false
+          ziccamoa := false
+          ziccamoc := false
+          ziccif := false
+          zicclsm := false
+          ziccrse := false
+          ssccptr := false
+          svadu := false }
       let pmas_ok ← do
         (pure (check_pma_regions (← readReg pma_regions) (zeros (n := 64)) (zeros (n := 64))
             check_opts false))
-      let clint_supported : Bool := true
+      let clint_supported : Bool := false
       let clint_ok ← do
         (pure (not clint_supported)) <||> (do
           (within_configured_pma_memory "CLINT (platform.clint)" (some IOMemory)
             (← (to_bits_checked (l := 64) (33554432 : Int)))
             (← (to_bits_checked (l := 64) (49152 : Int)))))
-      let sig_supported : Bool := true
+      let sig_supported : Bool := false
       let sig_ok ← do
         (pure (not sig_supported)) <||> (do
           (within_configured_pma_memory
@@ -1134,7 +1134,7 @@ def check_pmp (_ : Unit) : Bool :=
     valid)
   else valid
 
-/-- Type quantifiers: k_ex1852250_ : Bool -/
+/-- Type quantifiers: k_ex1852094_ : Bool -/
 def check_required_xtval_option (ext_name : String) (name : String) (value : Bool) : Bool :=
   if ((not value) : Bool)
   then
@@ -1149,7 +1149,7 @@ def check_required_xtval_option (ext_name : String) (name : String) (value : Boo
   else true
 
 def reserved_exception_mask (_ : Unit) : (BitVec 64) :=
-  if ((true : Bool) : Bool)
+  if ((false : Bool) : Bool)
   then (zero_extend (m := 64) 0x0FFFF00024000#52)
   else (zero_extend (m := 64) 0x0FFFF00F24400#52)
 
@@ -1163,15 +1163,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if ((true && (not (true : Bool))) : Bool)
-    then
-      (let valid : Bool := false
-      let _ : Unit :=
-        (print_endline "The D extension is enabled but F is disabled: supporting D requires F.")
-      valid)
-    else valid
-  let valid : Bool :=
-    if (((true : Bool) && (false : Bool)) : Bool)
+    if (((false : Bool) && (false : Bool)) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1180,10 +1172,10 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if ((not (true : Bool)) : Bool)
+    if ((not (false : Bool)) : Bool)
     then
       (let valid : Bool :=
-        if ((true : Bool) : Bool)
+        if ((false : Bool) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1192,7 +1184,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
           valid)
         else valid
       let valid : Bool :=
-        if ((true : Bool) : Bool)
+        if ((false : Bool) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1201,7 +1193,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
           valid)
         else valid
       let valid : Bool :=
-        if ((true : Bool) : Bool)
+        if ((false : Bool) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1210,7 +1202,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
           valid)
         else valid
       let valid : Bool :=
-        if ((true : Bool) : Bool)
+        if ((false : Bool) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1228,7 +1220,15 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not ((false : Bool) || (true : Bool)))) : Bool)
+    if (((false : Bool) && (not false)) : Bool)
+    then
+      (let valid : Bool := false
+      let _ : Unit :=
+        (print_endline "The Zcd extension is enabled but D is disabled: supporting Zcd requires D.")
+      valid)
+    else valid
+  let valid : Bool :=
+    if (((false : Bool) && (not ((false : Bool) || (true : Bool)))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1237,7 +1237,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not ((false : Bool) || (true : Bool)))) : Bool)
+    if (((false : Bool) && (not ((false : Bool) || (true : Bool)))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1282,7 +1282,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (true : Bool))) : Bool)
+    if (((false : Bool) && (not (true : Bool))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1291,8 +1291,8 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not
-           ((true : Bool) && ((true : Bool) && ((false : Bool) || (true : Bool)))))) : Bool)
+    if (((false : Bool) && (not
+           ((true : Bool) && ((false : Bool) && ((false : Bool) || (true : Bool)))))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1301,7 +1301,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (hartSupports Ext_Zve32f))) : Bool)
+    if (((false : Bool) && (not (hartSupports Ext_Zve32f))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1310,7 +1310,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && ((not (true : Bool)) || (not (true : Bool)))) : Bool)
+    if (((false : Bool) && ((not (false : Bool)) || (not (false : Bool)))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1319,10 +1319,10 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
-        if ((not (true : Bool)) : Bool)
+        if ((not (false : Bool)) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1363,7 +1363,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       let valid : Bool :=
         (valid && (check_required_xtval_option "Sstvala" "illegal instruction exceptions"
             illegal_instruction_writes_xtval))
-      if ((true : Bool) : Bool)
+      if ((false : Bool) : Bool)
       then
         (let valid : Bool :=
           (valid && (check_required_xtval_option "Sstvala" "load guest page-faults"
@@ -1379,10 +1379,10 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
-        if ((not (true : Bool)) : Bool)
+        if ((not (false : Bool)) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1424,10 +1424,10 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
           illegal_instruction_writes_xtval)))
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
-        if ((not (true : Bool)) : Bool)
+        if ((not (false : Bool)) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1445,7 +1445,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (true : Bool))) : Bool)
+    if (((false : Bool) && (not (true : Bool))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1454,10 +1454,10 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
-        if ((not (true : Bool)) : Bool)
+        if ((not (false : Bool)) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1477,10 +1477,10 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
-        if ((not (true : Bool)) : Bool)
+        if ((not (false : Bool)) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1513,9 +1513,9 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) || ((true : Bool) || (true : Bool))) : Bool)
+    if (((false : Bool) || ((false : Bool) || (false : Bool))) : Bool)
     then
-      (if (((true : Bool) && (not (true : Bool))) : Bool)
+      (if (((false : Bool) && (not (false : Bool))) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -1527,7 +1527,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
         | none => valid
         | .some inv_addr =>
           (let check_pmlen_7 : Bool :=
-            (((true : Bool) && ((true : Bool) && (true : Bool))) || (((true : Bool) && (true : Bool)) || ((true : Bool) && (true : Bool))))
+            (((false : Bool) && ((false : Bool) && (true : Bool))) || (((false : Bool) && (true : Bool)) || ((false : Bool) && (true : Bool))))
           let valid : Bool :=
             if (check_pmlen_7 : Bool)
             then
@@ -1547,7 +1547,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
               else valid)
             else valid
           let check_pmlen_16 :=
-            (((true : Bool) && ((true : Bool) && (true : Bool))) || (((true : Bool) && (true : Bool)) || ((true : Bool) && (true : Bool))))
+            (((false : Bool) && ((false : Bool) && (true : Bool))) || (((false : Bool) && (true : Bool)) || ((false : Bool) && (true : Bool))))
           if (check_pmlen_16 : Bool)
           then
             (let .Virtaddr transformed_inv_addr := (pm_transform_PA (Virtaddr inv_addr) 16)
@@ -1567,7 +1567,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
           else valid)))
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (true : Bool))) : Bool)
+    if (((false : Bool) && (not (false : Bool))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1576,7 +1576,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (true : Bool))) : Bool)
+    if (((false : Bool) && (not (false : Bool))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1585,11 +1585,11 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid ← (( do
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (do
         let valid : Bool :=
-          if ((not (true : Bool)) : Bool)
+          if ((not (false : Bool)) : Bool)
           then
             (let valid : Bool := false
             let _ : Unit :=
@@ -1608,10 +1608,10 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
-        if ((not (true : Bool)) : Bool)
+        if ((not (false : Bool)) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1622,16 +1622,16 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       let valid : Bool :=
         (valid && (check_shgatpa_mode "Sv32" (false : Bool) sys_hgatp_sv32x4_supported))
       let valid : Bool :=
-        (valid && (check_shgatpa_mode "Sv39" (true : Bool) sys_hgatp_sv39x4_supported))
+        (valid && (check_shgatpa_mode "Sv39" (false : Bool) sys_hgatp_sv39x4_supported))
       let valid : Bool :=
-        (valid && (check_shgatpa_mode "Sv48" (true : Bool) sys_hgatp_sv48x4_supported))
-      (valid && (check_shgatpa_mode "Sv57" (true : Bool) sys_hgatp_sv57x4_supported)))
+        (valid && (check_shgatpa_mode "Sv48" (false : Bool) sys_hgatp_sv48x4_supported))
+      (valid && (check_shgatpa_mode "Sv57" (false : Bool) sys_hgatp_sv57x4_supported)))
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
-        if ((not (true : Bool)) : Bool)
+        if ((not (false : Bool)) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1639,7 +1639,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
               "The Shlcofideleg extension is enabled but the H extension is disabled: supporting Shlcofideleg requires H.")
           valid)
         else valid
-      if ((not (true : Bool)) : Bool)
+      if ((not (false : Bool)) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -1649,10 +1649,10 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
-        if ((not (true : Bool)) : Bool)
+        if ((not (false : Bool)) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1670,10 +1670,10 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
-        if ((not (true : Bool)) : Bool)
+        if ((not (false : Bool)) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1691,10 +1691,10 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
-        if ((not (true : Bool)) : Bool)
+        if ((not (false : Bool)) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -1705,25 +1705,25 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       let valid : Bool :=
         (valid && (check_shvsatpa_mode "Sv32" (false : Bool) sys_vsatp_sv32_supported))
       let valid : Bool :=
-        (valid && (check_shvsatpa_mode "Sv39" (true : Bool) sys_vsatp_sv39_supported))
+        (valid && (check_shvsatpa_mode "Sv39" (false : Bool) sys_vsatp_sv39_supported))
       let valid : Bool :=
-        (valid && (check_shvsatpa_mode "Sv48" (true : Bool) sys_vsatp_sv48_supported))
-      (valid && (check_shvsatpa_mode "Sv57" (true : Bool) sys_vsatp_sv57_supported)))
+        (valid && (check_shvsatpa_mode "Sv48" (false : Bool) sys_vsatp_sv48_supported))
+      (valid && (check_shvsatpa_mode "Sv57" (false : Bool) sys_vsatp_sv57_supported)))
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
-      (let valid : Bool := (valid && (check_sha_dependency "H" (true : Bool)))
-      let valid : Bool := (valid && (check_sha_dependency "Ssstateen" (true : Bool)))
-      let valid : Bool := (valid && (check_sha_dependency "Shcounterenw" (true : Bool)))
-      let valid : Bool := (valid && (check_sha_dependency "Shgatpa" (true : Bool)))
-      let valid : Bool := (valid && (check_sha_dependency "Shtvala" (true : Bool)))
-      let valid : Bool := (valid && (check_sha_dependency "Shvsatpa" (true : Bool)))
-      let valid : Bool := (valid && (check_sha_dependency "Shvstvala" (true : Bool)))
-      (valid && (check_sha_dependency "Shvstvecd" (true : Bool))))
+      (let valid : Bool := (valid && (check_sha_dependency "H" (false : Bool)))
+      let valid : Bool := (valid && (check_sha_dependency "Ssstateen" (false : Bool)))
+      let valid : Bool := (valid && (check_sha_dependency "Shcounterenw" (false : Bool)))
+      let valid : Bool := (valid && (check_sha_dependency "Shgatpa" (false : Bool)))
+      let valid : Bool := (valid && (check_sha_dependency "Shtvala" (false : Bool)))
+      let valid : Bool := (valid && (check_sha_dependency "Shvsatpa" (false : Bool)))
+      let valid : Bool := (valid && (check_sha_dependency "Shvstvala" (false : Bool)))
+      (valid && (check_sha_dependency "Shvstvecd" (false : Bool))))
     else valid
   let valid : Bool :=
-    if (((false : Bool) && (not (true : Bool))) : Bool)
+    if (((false : Bool) && (not (false : Bool))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1732,7 +1732,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
         if ((not (true : Bool)) : Bool)
@@ -1743,7 +1743,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
               "The Sscsrind extension is enabled but Zicsr is disabled: supporting Sscsrind requires Zicsr.")
           valid)
         else valid
-      if ((not (true : Bool)) : Bool)
+      if ((not (false : Bool)) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -1753,7 +1753,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
         if ((not (true : Bool)) : Bool)
@@ -1778,7 +1778,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) || (true : Bool)) : Bool)
+    if (((false : Bool) || (false : Bool)) : Bool)
     then
       (let siselectlen_nat : Nat := siselectlen
       if (((siselectlen_nat <b 12) || (siselectlen_nat >b xlen)) : Bool)
@@ -1794,7 +1794,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (true : Bool))) : Bool)
+    if (((false : Bool) && (not (false : Bool))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1803,7 +1803,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (true : Bool))) : Bool)
+    if (((false : Bool) && (not (false : Bool))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1812,7 +1812,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (true : Bool))) : Bool)
+    if (((false : Bool) && (not (false : Bool))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1821,7 +1821,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (true : Bool))) : Bool)
+    if (((false : Bool) && (not (false : Bool))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1830,7 +1830,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if (((true : Bool) && (not (true : Bool))) : Bool)
+    if (((false : Bool) && (not (true : Bool))) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -1838,10 +1838,10 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
           "The Smcdeleg extension is enabled but `mcountinhibit` is disabled: supporting Smcdeleg requires `base.mcountinhibit.supported`.")
       valid)
     else valid
-  if ((true : Bool) : Bool)
+  if ((false : Bool) : Bool)
   then
     (let valid : Bool :=
-      if (((true : Bool) && (not (true : Bool))) : Bool)
+      if (((false : Bool) && (not (false : Bool))) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -1850,7 +1850,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
         valid)
       else valid
     let valid : Bool :=
-      if (((true : Bool) && (not (true : Bool))) : Bool)
+      if (((false : Bool) && (not (false : Bool))) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -1859,7 +1859,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
         valid)
       else valid
     let valid : Bool :=
-      if (((true : Bool) && ((((sail_mask 64
+      if (((false : Bool) && ((((sail_mask 64
                  0b0000000000000000000000000000000000000000111111011011111111111111#64) : xlenbits) &&& (Sail.BitVec.extractLsb
                  (reserved_exception_mask ()) (xlen -i 1) 0)) != (zeros (n := 64)))) : Bool)
       then
@@ -1871,7 +1871,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
       else valid
     let reserved_interrupt_mask : xlenbits := (zero_extend (m := 64) 0xC111#16)
     let valid : Bool :=
-      if (((true : Bool) && ((((sail_mask 64
+      if (((false : Bool) && ((((sail_mask 64
                  0b0000000000000000000000000000000000000000000000000011111011101110#64) : xlenbits) &&& reserved_interrupt_mask) != (zeros
                (n := 64)))) : Bool)
       then
@@ -1905,7 +1905,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
         else valid)
       else valid
     let valid : Bool :=
-      if (((true : Bool) && (not (true : Bool))) : Bool)
+      if (((true : Bool) && (not (false : Bool))) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -1914,7 +1914,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
         valid)
       else valid
     let valid : Bool :=
-      if (((true : Bool) && (not (true : Bool))) : Bool)
+      if (((true : Bool) && (not (false : Bool))) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -1923,7 +1923,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
         valid)
       else valid
     let valid : Bool :=
-      if (((true : Bool) && ((not (true : Bool)) || (not (true : Bool)))) : Bool)
+      if (((true : Bool) && ((not (false : Bool)) || (not (false : Bool)))) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -1932,7 +1932,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
         valid)
       else valid
     let valid : Bool :=
-      if (((true : Bool) && (not (true : Bool))) : Bool)
+      if (((true : Bool) && (not (false : Bool))) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -1966,7 +1966,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
                   (HAppend.hAppend (Int.repr svalue_max) (HAppend.hAppend " on " "RV64."))))))
         valid)
       else valid
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let maskmax : Nat := sdtrig_mcontrol6_maskmax
       let valid : Bool :=
@@ -1999,7 +1999,7 @@ def check_misc_extension_dependencies (_ : Unit) : SailM Bool := do
 def check_extension_param_constraints (_ : Unit) : Bool :=
   let valid : Bool := true
   let valid : Bool :=
-    if (((true : Bool) && (plat_cache_block_size_exp != 6)) : Bool)
+    if (((false : Bool) && (plat_cache_block_size_exp != 6)) : Bool)
     then
       (let valid : Bool := false
       let _ : Unit :=
@@ -2021,7 +2021,7 @@ def check_extension_param_constraints (_ : Unit) : Bool :=
       valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let valid : Bool :=
         if ((misaligned_exception_is_access_fault
@@ -2050,7 +2050,7 @@ def check_extension_param_constraints (_ : Unit) : Bool :=
       else valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let medelegation :=
         (Mk_Medeleg 0b0000000000000000000000000000000000000000111111001011011111111111#64)
@@ -2074,7 +2074,8 @@ def check_extension_param_constraints (_ : Unit) : Bool :=
         else valid
       let valid : Bool :=
         if ((((_get_Medeleg_Software_Check medelegation) != 0#1) && ((privileged_isa_version_lt
-                 priv_isa_version Privileged_ISA_1_13) && ((not (true : Bool)) && (not (true : Bool))))) : Bool)
+                 priv_isa_version Privileged_ISA_1_13) && ((not (false : Bool)) && (not
+                   (false : Bool))))) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -2137,7 +2138,7 @@ def check_extension_param_constraints (_ : Unit) : Bool :=
           valid)
         else valid
       let valid : Bool :=
-        if ((((_get_Minterrupts_LCOFI mideleg_ro_one) != 0#1) && (not (true : Bool))) : Bool)
+        if ((((_get_Minterrupts_LCOFI mideleg_ro_one) != 0#1) && (not (false : Bool))) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -2145,9 +2146,9 @@ def check_extension_param_constraints (_ : Unit) : Bool :=
               "Bit 13 (LCOFI) in `base.mideleg.read_only_one_bits` is set, but the Sscofpmf extension is not supported.")
           valid)
         else valid
-      if ((true : Bool) : Bool)
+      if ((false : Bool) : Bool)
       then
-        (if ((not (true : Bool)) : Bool)
+        (if ((not (false : Bool)) : Bool)
         then
           (let valid : Bool := false
           let _ : Unit :=
@@ -2158,7 +2159,7 @@ def check_extension_param_constraints (_ : Unit) : Bool :=
       else valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let geilen_nat : Nat := geilen
       let valid : Bool :=
@@ -2186,7 +2187,7 @@ def check_extension_param_constraints (_ : Unit) : Bool :=
   let valid : Bool :=
     if ((not sys_enable_writable_fiom) : Bool)
     then
-      (if (((xlen == 64) && (true : Bool)) : Bool)
+      (if (((xlen == 64) && (false : Bool)) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -2195,7 +2196,7 @@ def check_extension_param_constraints (_ : Unit) : Bool :=
         valid)
       else valid)
     else valid
-  if (((not (true : Bool)) && ((true : Bool) && (not (true : Bool)))) : Bool)
+  if (((not (true : Bool)) && ((false : Bool) && (not (false : Bool)))) : Bool)
   then
     (let valid : Bool := false
     let _ : Unit :=
@@ -2204,7 +2205,7 @@ def check_extension_param_constraints (_ : Unit) : Bool :=
     valid)
   else valid
 
-/-- Type quantifiers: k_ex1852251_ : Bool -/
+/-- Type quantifiers: k_ex1852095_ : Bool -/
 def check_stateen_bit_feature (name : String) (c : CSRBitConfig) (feature_supported : Bool) : Bool :=
   if (((bne c CSRBit_ReadOnlyZero) && (not feature_supported)) : Bool)
   then
@@ -2217,7 +2218,7 @@ def check_stateen_bit_feature (name : String) (c : CSRBitConfig) (feature_suppor
   else true
 
 def check_stateen_config (_ : Unit) : Bool :=
-  if (((not (true : Bool)) && (not (true : Bool))) : Bool)
+  if (((not (false : Bool)) && (not (false : Bool))) : Bool)
   then true
   else
     (let valid : Bool := true
@@ -2306,7 +2307,7 @@ def check_stateen_config (_ : Unit) : Bool :=
 def check_mmio_devices (_ : Unit) : SailM Bool := do
   let valid : Bool := true
   let valid : Bool :=
-    if (((true : Bool) && ((Sail.BitVec.extractLsb plat_sig_base 1 0) != (zeros
+    if (((false : Bool) && ((Sail.BitVec.extractLsb plat_sig_base 1 0) != (zeros
              (n := ((1 -i 0) +i 1))))) : Bool)
     then
       (let valid : Bool := false
@@ -2315,9 +2316,9 @@ def check_mmio_devices (_ : Unit) : SailM Bool := do
       valid)
     else valid
   let valid : Bool :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
-      (if ((not (true : Bool)) : Bool)
+      (if ((not (false : Bool)) : Bool)
       then
         (let valid : Bool := false
         let _ : Unit :=
@@ -2327,7 +2328,7 @@ def check_mmio_devices (_ : Unit) : SailM Bool := do
       else valid)
     else valid
   let _ : Unit :=
-    if ((true : Bool) : Bool)
+    if ((false : Bool) : Bool)
     then
       (let hartid : Int := 0
       if ((hartid ≥b 4095) : Bool)
@@ -2342,7 +2343,7 @@ def check_mmio_devices (_ : Unit) : SailM Bool := do
 
 def check_mstatus_fields (_ : Unit) : Bool :=
   let valid : Bool := true
-  let legal_fs : ExtContextPolicy := ExtContext_FourState
+  let legal_fs : ExtContextPolicy := ExtContext_Off
   let valid : Bool :=
     if ((false : Bool) : Bool)
     then
@@ -2355,7 +2356,7 @@ def check_mstatus_fields (_ : Unit) : Bool :=
         valid)
       else valid)
     else
-    (if ((true : Bool) : Bool)
+    (if ((false : Bool) : Bool)
     then
       (if ((legal_fs == ExtContext_Off) : Bool)
       then
@@ -2366,7 +2367,7 @@ def check_mstatus_fields (_ : Unit) : Bool :=
         valid)
       else valid)
     else
-    (if ((not (true : Bool)) : Bool)
+    (if ((not (false : Bool)) : Bool)
     then
       (if ((bne legal_fs ExtContext_Off) : Bool)
       then
@@ -2377,7 +2378,7 @@ def check_mstatus_fields (_ : Unit) : Bool :=
         valid)
       else valid)
     else valid))
-  let legal_vs : ExtContextPolicy := ExtContext_FourState
+  let legal_vs : ExtContextPolicy := ExtContext_Off
   if ((vector_support_ge vector_support_level Integer) : Bool)
   then
     (if ((legal_vs == ExtContext_Off) : Bool)
@@ -2389,7 +2390,7 @@ def check_mstatus_fields (_ : Unit) : Bool :=
       valid)
     else valid)
   else
-  (if ((not (true : Bool)) : Bool)
+  (if ((not (false : Bool)) : Bool)
   then
     (if ((bne legal_vs ExtContext_Off) : Bool)
     then

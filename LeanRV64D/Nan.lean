@@ -262,18 +262,18 @@ open AtomicSupport
 open Architecture
 open AmocasOddRegisterReservedBehavior
 
-/-- Type quantifiers: k_ex1848253_ : Nat, List.elem k_ex1848253_ [16, 32, 64, 128] -/
-def float_is_nan (op : (BitVec k_ex1848253_)) : Bool :=
+/-- Type quantifiers: k_ex1848098_ : Nat, List.elem k_ex1848098_ [16, 32, 64, 128] -/
+def float_is_nan (op : (BitVec k_ex1848098_)) : Bool :=
   let { exp := exp, mantissa := mantissa, sign := _ } := (float_decompose op)
   ((is_all_ones exp) && (! (is_all_zeros mantissa)))
 
-/-- Type quantifiers: k_ex1848255_ : Nat, List.elem k_ex1848255_ [16, 32, 64, 128] -/
-def float_is_snan (op : (BitVec k_ex1848255_)) : Bool :=
+/-- Type quantifiers: k_ex1848100_ : Nat, List.elem k_ex1848100_ [16, 32, 64, 128] -/
+def float_is_snan (op : (BitVec k_ex1848100_)) : Bool :=
   let { mantissa := mantissa, sign := _, exp := _ } := (float_decompose op)
   ((float_is_nan op) && (is_highest_zero mantissa))
 
-/-- Type quantifiers: k_ex1848257_ : Nat, List.elem k_ex1848257_ [16, 32, 64, 128] -/
-def float_is_qnan (op : (BitVec k_ex1848257_)) : Bool :=
+/-- Type quantifiers: k_ex1848102_ : Nat, List.elem k_ex1848102_ [16, 32, 64, 128] -/
+def float_is_qnan (op : (BitVec k_ex1848102_)) : Bool :=
   let { mantissa := mantissa, sign := _, exp := _ } := (float_decompose op)
   ((float_is_nan op) && (is_highest_one mantissa))
 
