@@ -669,9 +669,6 @@ def pt_walk_mutrec_vvv_zUservvvvF_zG_Stagev (sv_width : Nat) (vpn : (BitVec (sv_
                          level := level
                          pbmt := pbmt
                          global := global }, ext_ptw)))))))
-termination_by (let (_, _, _, _, _, _, level, _) :=
-  (sv_width, vpn, access, mxr, do_sum, pt_base, level, ext_ptw)
-level).toNat
 
 /-- Type quantifiers: k_ex835247_ : Bool, k_ex835248_ : Bool, sv_width : Nat, (is_sv_or_svx4_mode
   sv_width) -/

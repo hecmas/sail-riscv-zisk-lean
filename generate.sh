@@ -68,4 +68,22 @@ rm -rf "$ROOT/LeanRV64D" "$ROOT/LeanRV64D.lean"
 cp -R "$OUT/LeanRV64D" "$OUT/LeanRV64D.lean" "$ROOT/"
 cp "$RISCV/LICENCE" "$ROOT/LICENCE-sail-riscv"
 
+# The one edit of the generated Lean. Sail gives the page-table walk a termination
+# measure, and in one of its instances (pt_walk_mutrec_vvv_zUservvvvF_zG_Stagev, in Vmem.lean) the
+# walk is not recursive, so Lean warns that the measure is unused. A measure says nothing of
+# what a function computes; the edit removes this one, and stops unless it finds it exactly once.
+python3 - "$ROOT/LeanRV64D/Vmem.lean" <<'EOF'
+import sys
+path = sys.argv[1]
+text = open(path).read()
+measure = ("termination_by (let (_, _, _, _, _, _, level, _) :=\n"
+           "  (sv_width, vpn, access, mxr, do_sum, pt_base, level, ext_ptw)\n"
+           "level).toNat\n")
+found = text.count(measure)
+if found != 1:
+    sys.exit(f"The unused measure of pt_walk_mutrec_vvv_zUservvvvF_zG_Stagev is in {path} "
+             f"{found} times, not once: check whether the edit is still needed.")
+open(path, "w").write(text.replace(measure, ""))
+EOF
+
 echo "Generated from sail-riscv $SAIL_RISCV_REV with Sail $SAIL_REV."
