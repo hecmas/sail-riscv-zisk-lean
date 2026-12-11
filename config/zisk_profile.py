@@ -16,7 +16,7 @@ import json
 import re
 import sys
 
-# The extensions ZisK runs. B is Zba, Zbb and Zbs.
+# The extensions ZisK runs.
 PROFILE = {'M', 'A', 'B', 'Zbkb', 'Zicsr', 'Zifencei'}
 
 # ZisK's architecture ID.

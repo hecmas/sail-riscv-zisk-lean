@@ -68,7 +68,7 @@ rm -rf "$ROOT/LeanRV64D" "$ROOT/LeanRV64D.lean"
 cp -R "$OUT/LeanRV64D" "$OUT/LeanRV64D.lean" "$ROOT/"
 cp "$RISCV/LICENCE" "$ROOT/LICENCE-sail-riscv"
 
-# The one edit of the generated Lean. Sail gives the page-table walk a termination
+# The edits of the generated Lean. Sail gives the page-table walk a termination
 # measure, and in one of its instances (pt_walk_mutrec_vvv_zUservvvvF_zG_Stagev, in Vmem.lean) the
 # walk is not recursive, so Lean warns that the measure is unused. A measure says nothing of
 # what a function computes; the edit removes this one, and stops unless it finds it exactly once.
@@ -84,6 +84,23 @@ if found != 1:
     sys.exit(f"The unused measure of pt_walk_mutrec_vvv_zUservvvvF_zG_Stagev is in {path} "
              f"{found} times, not once: check whether the edit is still needed.")
 open(path, "w").write(text.replace(measure, ""))
+EOF
+
+# The other edit. sail-riscv's Lean leaves the platform's reservation functions undefined (axioms
+# in RiscvExtras.lean), and the reset calls one of them, cancel_reservation, so nothing could be
+# proved of a run from a reset. The model keeps no reservation (ZisK has none), so cancelling it
+# does nothing: the edit defines it as such. The other reservation functions stay axioms; only
+# lr, sc and wrs.nto reach them.
+python3 - "$ROOT/LeanRV64D/RiscvExtras.lean" <<'EOF'
+import sys
+path = sys.argv[1]
+text = open(path).read()
+axiom = "axiom cancel_reservation : Unit → SailM Unit\n"
+found = text.count(axiom)
+if found != 1:
+    sys.exit(f"The axiom cancel_reservation is in {path} {found} times, not once: check whether "
+             f"the edit is still needed.")
+open(path, "w").write(text.replace(axiom, "def cancel_reservation (_ : Unit) : SailM Unit := pure ()\n"))
 EOF
 
 echo "Generated from sail-riscv $SAIL_RISCV_REV with Sail $SAIL_REV."

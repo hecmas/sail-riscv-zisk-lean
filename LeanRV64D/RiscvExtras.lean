@@ -34,7 +34,7 @@ axiom plat_term_read : Unit → SailM String
 -- Reservations
 axiom load_reservation : BitVec Arch.addr_size → Nat → SailM Unit
 axiom match_reservation : BitVec Arch.addr_size → Bool
-axiom cancel_reservation : Unit → SailM Unit
+def cancel_reservation (_ : Unit) : SailM Unit := pure ()
 axiom valid_reservation : Unit → Bool
 
 axiom get_16_random_bits : Unit → SailM (BitVec 16)

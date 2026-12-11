@@ -6,8 +6,12 @@ by [Sail](https://github.com/rems-project/sail) and built on the Lean toolchain 
 RISC-V results against it.
 
 The model is generated: `LeanRV64D.lean` and `LeanRV64D/` are what `generate.sh`
-copies out of sail-riscv's own Lean target. What this repository
-adds is the pins, the toolchain, and the build.
+copies out of sail-riscv's own Lean target, with two edits. What this repository
+adds is the pins, the toolchain, and the build. The edits, both in `generate.sh`:
+
+- It removes a termination measure Lean warns is unused (in `Vmem.lean`).
+- It defines `cancel_reservation`, which sail-riscv's Lean leaves an axiom, as doing nothing: the
+  reset calls it, and the model keeps no reservation.
 
 ## Building
 
